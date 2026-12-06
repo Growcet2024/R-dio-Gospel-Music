@@ -51,15 +51,17 @@ function render(){
  }
 }
 function exportHistoryPng(records,loc){
- const pageW=1240,pageH=1754,margin=64,rowH=39,tableTop=210,footerBottom=70;
+ const pageW=1240,pageH=1754,margin=64,rowH=39,tableTop=158,footerBottom=70;
  const rowsPerPage=Math.max(1,Math.floor((pageH-footerBottom-tableTop)/rowH));
  const pages=[];
  for(let start=0;start<records.length;start+=rowsPerPage){
   const canvas=document.createElement('canvas');canvas.width=pageW;canvas.height=pageH;
   const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,pageW,pageH);
-  ctx.fillStyle='#20242b';ctx.textAlign='center';ctx.font='bold 42px Arial';ctx.fillText('Organizador Pessoal',pageW/2,82);
-  ctx.font='bold 27px Arial';ctx.fillText('Histórico - '+(state.locationNames[loc]||('Local '+loc)),pageW/2,128);
-  ctx.fillStyle='#68717d';ctx.font='18px Arial';ctx.fillText('Página '+(pages.length+1)+' de '+Math.ceil(records.length/rowsPerPage),pageW/2,164);
+  ctx.fillStyle='#20242b';ctx.textAlign='center';ctx.font='bold 27px Arial';ctx.fillText('Organizador Pessoal',pageW/2,38);
+  const profile=state.profile||{};const userLine=(profile.name||'Usuário')+(profile.id?'  ID '+profile.id:'')+'    '+new Date().toLocaleString('pt-BR');
+  ctx.fillStyle='#3f4650';ctx.font='17px Arial';ctx.fillText(userLine,pageW/2,72);
+  ctx.fillStyle='#68717d';ctx.font='17px Arial';ctx.fillText('Lista: '+(state.locationNames[loc]||('Local '+loc)),pageW/2,108);
+  ctx.font='13px Arial';ctx.fillText('Página '+(pages.length+1)+' de '+Math.ceil(records.length/rowsPerPage),pageW/2,132);
   const x0=margin,x1=260,x2=465,x3=pageW-margin;
   ctx.fillStyle='#eaf1fb';ctx.fillRect(x0,tableTop,x3-x0,42);
   ctx.strokeStyle='#cfd5dd';ctx.lineWidth=1.5;
